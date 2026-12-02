@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b13" />
+  <meta name="description" content="Mini Ayy, ton assistant IA personnel." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>Mini Ayy</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark"><span></span><span></span><span></span></div><div><b>MINI AYY</b><small>PERSONAL INTELLIGENCE</small></div></div>
+      <button class="new-chat" id="newChat"><span>＋</span> Nouvelle conversation</button>
+      <div class="side-label">ESPACE PERSONNEL</div>
+      <button class="nav-item active" data-view="chat"><span class="nav-icon">◈</span> Assistant</button>
+      <button class="nav-item" data-view="memory"><span class="nav-icon">⌘</span> Ma mémoire</button>
+      <button class="nav-item" data-view="tools"><span class="nav-icon">✳</span> Capacités</button>
+      <div class="side-label history-label">RÉCENT</div>
+      <div id="historyList" class="history-list"></div>
+      <div class="sidebar-bottom"><div class="connection-dot"></div><span id="connectionText">Vérification du cerveau cloud…</span></div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Menu">☰</button>
+        <div class="topbar-title"><span class="mobile-brand">MINI AYY</span><span class="status-pill"><i></i> <span id="statusLabel">INITIALISATION</span></span></div>
+        <button class="icon-button" id="settingsButton" aria-label="Paramètres">⚙</button>
+      </header>
+
+      <section class="view active" id="chatView">
+        <div class="chat-scroll" id="chatScroll">
+          <div class="welcome" id="welcome">
+            <div class="orb-wrap"><div class="orb-halo"></div><div class="orb"><div class="orb-core"></div><div class="orb-line line-one"></div><div class="orb-line line-two"></div></div></div>
+            <div class="eyebrow">TON ASSISTANT PERSONNEL</div>
+            <h1>À ton écoute.<br><em>Prêt à t'aider.</em></h1>
+            <p class="welcome-copy">Je suis Mini Ayy. Dis-moi ce que tu as en tête, on s'occupe du reste ensemble.</p>
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="Aide-moi à organiser ma journée."><span>◷</span><b>Organiser ma journée</b><small>Planifier et prioriser</small></button>
+              <button class="suggestion" data-prompt="Explique-moi un sujet compliqué simplement."><span>◇</span><b>Comprendre un sujet</b><small>Apprendre efficacement</small></button>
+              <button class="suggestion" data-prompt="Aide-moi à trouver une solution à un problème."><span>⌁</span><b>Résoudre un problème</b><small>Réfléchir ensemble</small></button>
+            </div>
+          </div>
+          <div class="messages" id="messages"></div>
+        </div>
+        <div class="composer-area">
+          <div class="composer" id="composer">
+            <textarea id="messageInput" rows="1" placeholder="Parle-moi, je t'écoute…" aria-label="Ton message"></textarea>
+            <div class="composer-actions"><button class="tool-button" id="voiceButton" title="Dicter un message" aria-label="Dicter">⌁</button><span class="composer-hint">Entrée pour envoyer · Maj + Entrée pour une ligne</span><button class="send-button" id="sendButton" aria-label="Envoyer">↑</button></div>
+          </div>
+          <div class="disclaimer">Mini Ayy peut se tromper. Vérifie les informations importantes.</div>
+        </div>
+      </section>
+
+      <section class="view content-view" id="memoryView">
+        <div class="page-heading"><div class="eyebrow">PERSONNALISATION</div><h1>Ma mémoire<span>.</span></h1><p>Les informations que Mini Ayy peut utiliser pour mieux t'aider. Tu gardes le contrôle.</p></div>
+        <div class="panel-card"><div class="card-heading"><div><b>Souvenirs de Mini Ayy</b><small>Modifie ou supprime librement ces informations.</small></div><span class="card-symbol">⌘</span></div><textarea id="memoryInput" class="memory-editor" placeholder="Exemple : je préfère les réponses directes, je travaille sur un projet…"></textarea><div class="card-footer"><span id="memoryStatus">Stockée sur cet appareil</span><button class="primary-button" id="saveMemory">Enregistrer la mémoire</button></div></div>
+        <div class="privacy-note"><span>◇</span><div><b>Ta mémoire t'appartient</b><p>Dans cette version, la mémoire est enregistrée localement dans le navigateur de cet iPad. Elle est envoyée au service IA uniquement avec tes messages pour personnaliser les réponses.</p></div></div>
+      </section>
+
+      <section class="view content-view" id="toolsView">
+        <div class="page-heading"><div class="eyebrow">ÉCOSYSTÈME</div><h1>Capacités<span>.</span></h1><p>Les fonctions disponibles aujourd'hui et celles que nous ajouterons ensuite.</p></div>
+        <div class="capability-grid">
+          <article class="capability-card"><div class="cap-icon">✧</div><b>Conversation IA</b><p>Dialogue avec le modèle cloud connecté.</p><span class="feature-state ready">DISPONIBLE SI API CONFIGURÉE</span></article>
+          <article class="capability-card"><div class="cap-icon">◖</div><b>Voix</b><p>Dictée vocale et lecture des réponses selon la compatibilité de Safari.</p><span class="feature-state ready">BÊTA NAVIGATEUR</span></article>
+          <article class="capability-card"><div class="cap-icon">⌘</div><b>Mémoire personnelle</b><p>Conserve tes préférences sur cet appareil.</p><span class="feature-state ready">DISPONIBLE</span></article>
+          <article class="capability-card"><div class="cap-icon">⇧</div><b>Raccourcis iPad</b><p>Prochaine étape : ouvrir des raccourcis iPadOS et partager du contenu.</p><span class="feature-state planned">À CONNECTER</span></article>
+          <article class="capability-card"><div class="cap-icon">▤</div><b>Fichiers et documents</b><p>Préparer l'analyse de documents transmis à Mini Ayy.</p><span class="feature-state planned">À DÉVELOPPER</span></article>
+          <article class="capability-card"><div class="cap-icon">◎</div><b>Applications tierces</b><p>Intégrations via API, extensions et actions autorisées par iPadOS.</p><span class="feature-state planned">À DÉVELOPPER</span></article>
+        </div>
+        <div class="privacy-note"><span>i</span><div><b>Une limite importante</b><p>iPadOS ne permet pas à une application ordinaire de lire et piloter librement toutes les autres applications. Nous utiliserons les intégrations officielles, les feuilles de partage et Raccourcis.</p></div></div>
+      </section>
+
+      <section class="view content-view" id="settingsView">
+        <div class="page-heading"><div class="eyebrow">CONFIGURATION</div><h1>Paramètres<span>.</span></h1><p>Configure le cerveau cloud de Mini Ayy.</p></div>
+        <div class="panel-card"><div class="card-heading"><div><b>Connexion IA</b><small>La clé API reste sur le serveur, jamais dans l'interface.</small></div><span class="card-symbol">✳</span></div><div class="setting-row"><div><b>Fournisseur</b><small>Google Gemini · modèle configuré côté serveur</small></div><span class="setting-value">GEMINI</span></div><div class="setting-row"><div><b>État de la connexion</b><small id="settingsConnection">Vérification…</small></div><span class="connection-dot" id="settingsDot"></span></div><div class="privacy-note inline-note"><span>!</span><div><b>Configuration nécessaire</b><p>Pour activer les réponses IA, il faut ajouter une clé Gemini gratuite ou payante dans la variable secrète GEMINI_API_KEY sur l'hébergeur du serveur. Ne colle jamais ta clé dans le chat.</p><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">Créer une clé API Gemini ↗</a></div></div></div>
+        <div class="panel-card danger-card"><div class="card-heading"><div><b>Données locales</b><small>Effacer l'historique et la mémoire stockés dans ce navigateur.</small></div></div><button class="danger-button" id="clearData">Effacer mes données locales</button></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
