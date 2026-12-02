@@ -1,41 +1,46 @@
-# Mini Ayy — version 1
+# Mini Ayy — version 2
 
-Application web installable (PWA) conçue pour iPad. L'interface et l'historique fonctionnent dans le navigateur. Les réponses IA nécessitent une clé Gemini configurée côté serveur.
+Assistant web installable (PWA) optimisé pour iPad. Le navigateur conserve l'historique et la mémoire localement ; le serveur appelle Gemini en gardant la clé API côté serveur.
 
-## Lancer sur un hébergeur Node
+## Déploiement gratuit (selon quotas et disponibilité)
 
-1. Déployer ce dossier sur un hébergeur compatible Node.js (par exemple Render, Railway ou un autre hébergeur Node).
-2. Commande de démarrage : `npm start`.
-3. Ajouter la variable secrète `GEMINI_API_KEY` dans les paramètres de l'hébergeur.
-4. Optionnel : définir `GEMINI_MODEL` (par défaut `gemini-2.5-flash`).
-5. Ouvrir l'URL HTTPS fournie par l'hébergeur.
+- Runtime : Node.js 20+
+- Build command : `npm install`
+- Start command : `npm start`
+- Variable secrète à définir dans l'hébergeur : `GEMINI_API_KEY`
+- Modèle par défaut : `gemini-3.1-flash-lite` (modifiable avec `GEMINI_MODEL`)
 
-Créer une clé Gemini : https://aistudio.google.com/app/apikey
+Créer une clé : https://aistudio.google.com/app/apikey
+Tarifs et limites officielles : https://ai.google.dev/gemini-api/docs/pricing
 
-## Test local (ordinateur)
+**Important :** la clé API doit être ajoutée uniquement dans les variables d'environnement secrètes de l'hébergeur. Ne la colle jamais dans le code, dans le dépôt GitHub ou dans une conversation. Le niveau gratuit comporte des quotas et Google indique que les données du niveau gratuit peuvent être utilisées pour améliorer ses produits ; évite d'y envoyer des informations sensibles.
 
-- Installer Node.js 20 ou plus récent.
-- Dans ce dossier : `npm install`
-- Copier `.env.example` vers `.env`, puis renseigner `GEMINI_API_KEY`.
-- Lancer `npm start` et ouvrir `http://localhost:3000`.
+## Test local sur ordinateur
 
-## Installer sur l'écran d'accueil de l'iPad
+1. Installer Node.js 20 ou plus récent.
+2. Dans ce dossier : `npm install`.
+3. Copier `.env.example` vers `.env` et ajouter la clé API.
+4. Lancer `npm start`, puis ouvrir `http://localhost:3000`.
 
-Quand l'application est déployée en HTTPS : ouvrir son URL dans Safari → bouton Partager → Ajouter à l'écran d'accueil.
+## iPad
 
-## Ce qui est déjà inclus
+Après déploiement en HTTPS : ouvrir l'URL dans Safari → Partager → Ajouter à l'écran d'accueil.
+
+## Fonctionnalités
 
 - Interface responsive sombre, optimisée tactile.
-- Conversations et historique stockés localement.
-- Mémoire personnelle locale modifiable.
-- Backend Express qui appelle Gemini sans exposer la clé au navigateur.
-- Dictée vocale si SpeechRecognition est disponible dans le navigateur ; sinon utiliser la dictée du clavier iPad.
+- Conversations et historique stockés dans le navigateur.
+- Mémoire personnelle modifiable et injectée dans les conversations.
+- Appel Gemini côté serveur ; la clé n'est jamais envoyée au navigateur.
+- Limitation basique des requêtes pour protéger le quota gratuit.
+- Dictée vocale si SpeechRecognition est disponible ; sinon dictée du clavier iPad.
 - Lecture vocale des réponses via la synthèse vocale du navigateur.
 - PWA et cache de la coquille de l'application.
 
-## Limites de cette version
+## Limites honnêtes
 
-- Il faut un hébergement HTTPS et une clé API pour obtenir des réponses IA cloud.
-- L'historique et la mémoire sont stockés sur l'appareil (pas synchronisés entre appareils).
-- Cette application ne peut pas contrôler librement les autres applications iPadOS. Les intégrations Raccourcis, partage et API tierces seront ajoutées dans des étapes ultérieures.
+- Une clé API et un hébergement HTTPS sont nécessaires pour les réponses IA réelles.
+- Les quotas gratuits peuvent changer, être limités ou indisponibles selon le modèle et le compte.
+- Historique et mémoire restent sur cet appareil et ne sont pas synchronisés entre appareils.
+- L'application ne peut pas contrôler librement iPadOS ni les autres applications. Les actions passeront par les mécanismes autorisés (Raccourcis, partage, App Intents ou API des services).
 - Le cache hors ligne ne rend pas le cerveau IA disponible sans Internet.
